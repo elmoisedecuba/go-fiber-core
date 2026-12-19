@@ -8,12 +8,12 @@ import (
 	"main/validators"
 	"time"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
-func AccountLogin(c *fiber.Ctx) error {
+func AccountLogin(c fiber.Ctx) error {
 	var account models.Account
-	c.BodyParser(&account)
+	c.Bind().Body(&account)
 	if account.Identifier == "" {
 		return c.Status(400).JSON(fiber.Map{"msg": "identifier is invalid"})
 	}

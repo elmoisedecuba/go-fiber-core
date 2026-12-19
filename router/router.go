@@ -3,7 +3,7 @@ package router
 import (
 	"main/controllers"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 func MainRouter(app *fiber.App) {

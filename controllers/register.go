@@ -7,12 +7,12 @@ import (
 	"main/utils"
 	"main/validators"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
-func AccountRegister(c *fiber.Ctx) error {
+func AccountRegister(c fiber.Ctx) error {
 	var account models.Account
-	c.BodyParser(&account)
+	c.Bind().Body(&account)
 	if !validators.Email(account.Email) {
 		return c.Status(400).JSON(fiber.Map{"msg": "email is invalid"})
 	}

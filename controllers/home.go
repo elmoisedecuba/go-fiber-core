@@ -5,13 +5,13 @@ import (
 	"main/db"
 	"main/models"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
-func AccountFind(c *fiber.Ctx) error {
+func AccountFind(c fiber.Ctx) error {
 	// token := utils.RandomHash()
 	var account models.Account
-	c.BodyParser(&account)
+	c.Bind().Body(&account)
 	client := db.NewClient()
 	if err := client.Prisma.Connect(); err != nil {
 		return err
