@@ -26,7 +26,7 @@ func run() error {
 	// Load environment variables
 	err := godotenv.Load()
 	if err != nil {
-		log.Println("Failed to load .env file")
+		log.Println("Failed to load .env")
 	}
 
 	// Init env

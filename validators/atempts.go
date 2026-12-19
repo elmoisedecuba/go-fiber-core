@@ -14,6 +14,8 @@ func AccountAtempt(uuid string) error {
 		if err := client.Prisma.Disconnect(); err != nil {
 		}
 	}()
+
+	// Check Failed Login Atempts
 	ctx := context.Background()
 	pr, err := client.Account.FindUnique(
 		db.Account.UUID.Equals(uuid),

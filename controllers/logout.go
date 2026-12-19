@@ -21,6 +21,9 @@ func AccountLogout(c fiber.Ctx) error {
 		if err := client.Prisma.Disconnect(); err != nil {
 		}
 	}()
+
+	
+	// Logout the user and change token
 	ctx := context.Background()
 	pa, err := client.Account.FindUnique(
 		db.Account.Token.Equals(account.Token)).Exec(ctx)

@@ -9,7 +9,6 @@ import (
 )
 
 func AccountFind(c fiber.Ctx) error {
-	// token := utils.RandomHash()
 	var account models.Account
 	c.Bind().Body(&account)
 	client := db.NewClient()
@@ -20,6 +19,9 @@ func AccountFind(c fiber.Ctx) error {
 		if err := client.Prisma.Disconnect(); err != nil {
 		}
 	}()
+
+	
+	// Return the user token
 	ctx := context.Background()
 	pa, err := client.Account.FindUnique(
 		db.Account.Token.Equals(account.Token)).Exec(ctx)

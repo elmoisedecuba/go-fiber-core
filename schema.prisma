@@ -6,7 +6,7 @@ datasource db {
   url      = "file:./prisma/dev.db"
 }
 
-// use this config for MongoDB Clusters
+// use this config to local MongoDB Clusters
 // datasource db {
 //   provider = "mongodb"
 //   url      = env("MONGODB_PROD")
@@ -17,7 +17,7 @@ generator db {
 }
 
 model Account {
-  // change this for mongodb or sqlite
+  // replace this line for mongodb or sqlite
   // id        String   @id @default(auto()) @map("_id") @db.ObjectId
   id        Int      @id @default(autoincrement())
   uuid      String   @unique

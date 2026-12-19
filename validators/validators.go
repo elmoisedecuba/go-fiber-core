@@ -5,32 +5,41 @@ import (
 )
 
 func Email(text string) bool {
-	d := govalidator.IsEmail(text)
-	return d
+	e := govalidator.IsEmail(text)
+	return e
 }
 
 func Password(text string) bool {
-	d := govalidator.MinStringLength(text, "8")
-	return d
+	min := govalidator.MinStringLength(text, "8")
+	max := govalidator.MaxStringLength(text, "15")
+	if min && max {
+		return true
+	}
+	return false
 }
 
 func Names(text string) bool {
-	d := govalidator.MinStringLength(text, "3")
-	return d
+	min := govalidator.MinStringLength(text, "3")
+	max := govalidator.MaxStringLength(text, "15")
+	if min && max {
+		return true
+	}
+	return false
 }
 
 func Username(text string) bool {
-	u := govalidator.IsLowerCase(text)
-	c := govalidator.IsAlphanumeric(text)
-	l := govalidator.MinStringLength(text, "6")
+	lc := govalidator.IsLowerCase(text)
+	al := govalidator.IsAlphanumeric(text)
+	min := govalidator.MinStringLength(text, "6")
+	max := govalidator.MaxStringLength(text, "15")
 	n := govalidator.IsNull(text)
-	if u && c && l && n {
+	if lc && al && min && max && n {
 		return true
 	}
 	return false
 }
 
 func Token(text string) bool {
-	d := govalidator.IsSHA256(text)
-	return d
+	t := govalidator.IsSHA256(text)
+	return t
 }

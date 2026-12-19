@@ -18,7 +18,7 @@ func GetUsername(email string) string {
 	return username[0] // Si no hay '@', retorna el email completo
 }
 
-// Generate RandomHash
+// Generate a custom RandomHash
 func RandomHash() string {
 	newUUID := uuid.New()
 	min := 111111111111111111

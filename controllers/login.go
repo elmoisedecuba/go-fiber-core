@@ -28,8 +28,10 @@ func AccountLogin(c fiber.Ctx) error {
 		if err := client.Prisma.Disconnect(); err != nil {
 		}
 	}()
-	ctx := context.Background()
+	
+	
 	// Login by Email
+	ctx := context.Background()
 	pae, err := client.Account.FindUnique(
 		db.Account.Email.Equals(account.Identifier)).Exec(ctx)
 	if err != nil {
@@ -58,6 +60,8 @@ func AccountLogin(c fiber.Ctx) error {
 			return c.Status(200).JSON(fiber.Map{"token": token})
 		}
 	}
+
+
 	// Login by Username
 	pau, err := client.Account.FindUnique(
 		db.Account.Username.Equals(account.Identifier)).Exec(ctx)

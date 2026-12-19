@@ -33,8 +33,9 @@ func AccountRegister(c fiber.Ctx) error {
 		if err := client.Prisma.Disconnect(); err != nil {
 		}
 	}()
-	ctx := context.Background()
+
 	// Find user in db by email
+	ctx := context.Background()
 	pae, err := client.Account.FindUnique(
 		db.Account.Email.Equals(account.Email),
 	).Exec(ctx)
@@ -43,6 +44,7 @@ func AccountRegister(c fiber.Ctx) error {
 	if pae != nil {
 		return c.Status(400).JSON(fiber.Map{"msg": "error email alredy exist"})
 	}
+
 	// Find user in db by username
 	pau, err := client.Account.FindUnique(
 		db.Account.Username.Equals(account.Username),
@@ -52,8 +54,9 @@ func AccountRegister(c fiber.Ctx) error {
 	if pau != nil {
 		return c.Status(400).JSON(fiber.Map{"msg": "error username alredy exist"})
 	}
-	username := utils.GetUsername(account.Email)
+
 	// Create user in db
+	username := utils.GetUsername(account.Email)
 	initToken := utils.RandomHash()
 	uuid := utils.EncodeUUID(initToken)
 	pr, err := client.Account.CreateOne(
