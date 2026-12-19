@@ -8,7 +8,7 @@ import (
 	"github.com/gofiber/fiber/v3"
 )
 
-func AccountFind(c fiber.Ctx) error {
+func AccountData(c fiber.Ctx) error {
 	var account models.Account
 	c.Bind().Body(&account)
 	client := db.NewClient()
@@ -20,7 +20,7 @@ func AccountFind(c fiber.Ctx) error {
 		}
 	}()
 
-	
+
 	// Return the user token
 	ctx := context.Background()
 	pa, err := client.Account.FindUnique(
