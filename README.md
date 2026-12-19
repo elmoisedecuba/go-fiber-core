@@ -3,8 +3,6 @@
 [![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
 [![Fiber](https://img.shields.io/badge/Fiber-v3.8.0-00ACD7?style=for-the-badge&logo=go&logoColor=white)](https://gofiber.io/)
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://prisma-client-go.vercel.app/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-
 A lightweight REST API backend built with **Go Fiber v3** and **Prisma ORM**, featuring token-based authentication and a modular controller structure.
 
 ---
