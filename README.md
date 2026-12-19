@@ -95,12 +95,37 @@ On successful startup you should see:
 ## 📁 Project Structure
 
 ```text
-controllers/
-├── home.go       # Retrieve the authenticated user's information via token
-├── login.go      # Authenticate using username or email as identifier
-├── logout.go     # Invalidate the current session token
-├── main.go       # API test directory / health check
-└── register.go   # User registration endpoint
+.
+├── main.go              # Application entry point (Fiber v3, CORS, logger)
+├── schema.prisma        # Prisma schema (SQLite default; MongoDB optional)
+├── go.mod / go.sum
+├── .env                 # PORT, PROD, and optional MONGODB_PROD
+│
+├── common/
+│   └── env.go           # Loads .env only when PROD != "true"
+│
+├── router/
+│   └── router.go        # Defines / and /account route groups
+│
+├── controllers/
+│   ├── main.go          # GET /            → test / health-check route
+│   ├── register.go      # POST /account/register
+│   ├── login.go         # POST /account/login
+│   ├── home.go          # GET  /account/home
+│   └── logout.go        # POST /account/logout
+│
+├── models/
+│   └── account.go       # Account struct with JSON/BSON tags
+│
+├── validators/
+│   ├── validators.go    # Email, password, names, username, token rules
+│   └── atempts.go       # Increments failed login attempts
+│
+├── utils/
+│   └── utils.go         # Username generation, hashing, token helpers
+│
+└── db/
+    └── .gitignore       # Prisma client is generated (not committed)
 ```
 
 ---
