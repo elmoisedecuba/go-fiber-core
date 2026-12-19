@@ -1,3 +1,4 @@
+// use this before first time to initialize database
 // go run github.com/steebchen/prisma-client-go db push
 
 // use this config for sqlite local tests files

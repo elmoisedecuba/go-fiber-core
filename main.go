@@ -54,7 +54,9 @@ func run() error {
 
 	// Start server
 	var port string
-	if port = os.Getenv("PORT"); port == "" {
+	if envPort := os.Getenv("PORT"); envPort != "" {
+		port = envPort
+	} else {
 		port = "80"
 	}
 
