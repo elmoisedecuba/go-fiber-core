@@ -8,7 +8,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/google/uuid"
 )
 
 // Generate Username
@@ -20,27 +19,22 @@ func GetUsername(email string) string {
 
 // Generate a custom RandomHash
 func RandomHash() string {
-	newUUID := uuid.New()
 	min := 111111111111111111
 	max := 999999999999999999
 	random := rand.Intn(max-min) + min
 	randomString := strconv.Itoa(random)
-	randomUUID := newUUID.String() + randomString
-	randomhash := sha256.Sum256([]byte(randomUUID))
-	hash := hex.EncodeToString(randomhash[:])
-	return hash
+	hash := sha256.Sum256([]byte(randomString))
+	return hex.EncodeToString(hash[:])
 }
 
 // Encode String
 func EncodeString(text string) string {
 	textHash := sha256.Sum256([]byte(text))
-	hash := hex.EncodeToString(textHash[:])
-	return hash
+	return hex.EncodeToString(textHash[:])
 }
 
 // Encode UUID
 func EncodeUUID(text string) string {
 	textHash := md5.Sum([]byte(text))
-	hash := hex.EncodeToString(textHash[:])
-	return hash
+	return hex.EncodeToString(textHash[:])
 }
