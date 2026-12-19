@@ -60,8 +60,9 @@ func run() error {
 		port = "80"
 	}
 
-	log.Printf("Starting server on port %s", port)
-	err = app.Listen(":" + port)
+	err = app.Listen(":"+port, fiber.ListenConfig{
+		EnablePrefork: true,
+	})
 	if err != nil {
 		return err
 	}

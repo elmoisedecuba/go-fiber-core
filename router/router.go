@@ -21,7 +21,7 @@ func MainRouter(app *fiber.App) {
 
 	// Account Routes
 	accountGroup := app.Group("/account")
-	accountGroup.Get(HomeRoute, controllers.AccountData)
+	accountGroup.Post(HomeRoute, controllers.AccountData)
 	accountGroup.Post(LoginRoute, controllers.AccountLogin)
 	accountGroup.Post(LogoutRoute, controllers.AccountLogout)
 	accountGroup.Post(RegisterRoute, controllers.AccountRegister)
