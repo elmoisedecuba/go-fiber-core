@@ -20,7 +20,6 @@ func AccountData(c fiber.Ctx) error {
 		}
 	}()
 
-
 	// Return the user token
 	ctx := context.Background()
 	pa, err := client.Account.FindUnique(
