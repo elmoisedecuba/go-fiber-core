@@ -141,7 +141,7 @@ On successful startup you should see:
 
 | Method | Endpoint                            | Description                         |
 | ------ | ----------------------------------- | ----------------------------------- |
-| `GET`  | `http://localhost/account/home`     | Get authenticated user info (token) |
+| `POST`  | `http://localhost/account/home`     | Get authenticated user info (token) |
 | `POST` | `http://localhost/account/login`    | Login with username or email        |
 | `POST` | `http://localhost/account/logout`   | Logout and invalidate token         |
 | `POST` | `http://localhost/account/register` | Register a new user                 |
