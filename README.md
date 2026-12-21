@@ -110,7 +110,7 @@ On successful startup you should see:
 │   ├── main.go          # GET /            → test / health-check route
 │   ├── register.go      # POST /account/register
 │   ├── login.go         # POST /account/login
-│   ├── home.go          # GET  /account/home
+│   ├── home.go          # POST  /account/home
 │   └── logout.go        # POST /account/logout
 │
 ├── models/
