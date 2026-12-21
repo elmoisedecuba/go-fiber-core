@@ -10,15 +10,15 @@ A lightweight REST API backend built with **Go Fiber v3** and **Prisma ORM**, fe
 
 ## 📑 Table of Contents
 
-- [Prerequisites](#-prerequisites)
-- [Installation](#-installation)
-- [Database Configuration](#-database-configuration)
-- [Usage](#-usage)
-- [Project Structure](#-project-structure)
-- [API Routes](#-api-routes)
-- [Modifying the Schema](#-modifying-the-schema)
-- [Disclaimer](#-disclaimer)
-- [License](#-license)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Database Configuration](#database-configuration)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [API Routes](#api-routes)
+- [Modifying the Schema](#modifying-the-schema)
+- [Disclaimer](#disclaimer)
+- [License](#license)
 
 ---
 
